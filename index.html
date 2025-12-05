@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boxing Hub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #d4af37 0%, #ffd700 100%);
+            padding: 1rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        header h1 {
+            color: #000;
+            font-size: 3rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        nav {
+            background-color: #1a1a1a;
+            padding: 1rem;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #d4af37;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #ffd700;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(255, 215, 0, 0.1));
+            padding: 3rem;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 2rem;
+            border: 2px solid #d4af37;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #ffd700;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-image {
+            max-width: 420px;
+            width: 100%;
+            border-radius: 8px;
+            border: 4px solid rgba(212,175,55,0.15);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+            margin: 1.5rem auto 0 auto;
+            display: block;
+        }
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #2d2d2d 0%, #3a3a3a 100%);
+            border-left: 4px solid #d4af37;
+            padding: 2rem;
+            border-radius: 8px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px rgba(212, 175, 55, 0.3);
+        }
+
+        .card h3 {
+            color: #ffd700;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .card p {
+            color: #ccc;
+            line-height: 1.8;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #d4af37 0%, #ffd700 100%);
+            color: #000;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+            border: none;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+        footer {
+            background-color: #1a1a1a;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+            border-top: 2px solid #d4af37;
+        }
+
+        footer p {
+            color: #999;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .stat-box {
+            background: #2d2d2d;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            border: 2px solid #d4af37;
+        }
+
+        .stat-box h4 {
+            color: #ffd700;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-box p {
+            color: #aaa;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #d4af37 0%, #ffd700 100%);
+            padding: 3rem;
+            border-radius: 10px;
+            text-align: center;
+            margin: 3rem 0;
+            color: #000;
+        }
+
+        .cta-section h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            aspect-ratio: 1;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(212, 175, 55, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay p {
+            color: #000;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .testimonials {
+            margin: 3rem 0;
+        }
+
+        .testimonial-card {
+            background: #2d2d2d;
+            padding: 2rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid #ffd700;
+        }
+
+        .testimonial-card p {
+            font-style: italic;
+            margin-bottom: 1rem;
+            color: #ccc;
+        }
+
+        .testimonial-author {
+            color: #ffd700;
+            font-weight: bold;
+        }
+
+        .punch-animation {
+            display: inline-block;
+            animation: punch 0.6s ease-in-out infinite;
+        }
+
+        @keyframes punch {
+            0%, 100% { transform: scaleX(1); }
+            50% { transform: scaleX(1.2); }
+        }
+
+        .newsletter {
+            background: #2d2d2d;
+            padding: 2rem;
+            border-radius: 8px;
+            border: 2px solid #d4af37;
+            margin: 2rem 0;
+        }
+
+        .newsletter h3 {
+            color: #ffd700;
+            margin-bottom: 1rem;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 5px;
+            background: #1a1a1a;
+            color: #fff;
+        }
+
+        .newsletter-form input::placeholder {
+            color: #888;
+        }
+
+        .ring {
+            width: 200px;
+            height: 200px;
+            border: 4px solid #d4af37;
+            border-radius: 50%;
+            margin: 2rem auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            background: radial-gradient(circle, #3a3a3a, #1a1a1a);
+        }
+
+        /* Boxing combos styles */
+        .combos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .combo-box {
+            background: linear-gradient(135deg, #2d2d2d, #242424);
+            border: 2px solid #d4af37;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: left;
+            min-height: 110px;
+        }
+
+        .combo-box h4 {
+            color: #ffd700;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .combo-box p {
+            color: #ccc;
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+
+        .mini-punch { margin-right: 0.5rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🥊 TANK DAVIS VS ERXESS 🥊</h1>
+        <p style="color: #000; font-size: 1.1rem; margin-top: 0.5rem;">Official Fan Site & Training Hub</p>
+    </header>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#fighters">Fighters</a>
+        <a href="#training">Training</a>
+        <a href="#events">Events</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="container">
+        <section class="hero" id="home">
+        
+
+       
+
+        
+
+        <section style="margin: 3rem 0;">
+            <h2 style="color: #ffd700; margin-bottom: 2rem; font-size: 2rem; text-align: center;">The Fighters</h2>
+            <div class="cards">
+                <div class="card">
+                    <img src="https://cdn.proboxtv.com/uploads/Gervonta_Davis_vs_Ryan_Garcia_04_22_2023_Fight_13_min_da8201b4b8.jpg" alt="Tank Davis" style="width:100%; border-radius:8px; margin-bottom:1rem; display:block;">
+                    <h3>🥊 Tank Davis (Terence Crawford)</h3>
+                    <p><strong>Professional Record:</strong> 28-0 (26 KOs)</p>
+                    <p style="margin-top: 0.5rem;"><strong>Titles:</strong> WBC, IBF, IBO Super Lightweight Champion</p>
+                    <p style="margin-top: 0.5rem;"><strong>Height:</strong> 5'7"</p>
+                    <p style="margin-top: 0.5rem;"><strong>Age:</strong> 28</p>
+                    <p style="margin-top: 0.5rem; color: #d4af37;"><strong>KO Rate:</strong> 92.8%</p>
+                    <button class="btn">Tank's Profile</button>
+                </div>
+                <div class="card">
+                    <img src="https://findinterestingfacts.com/wp-content/uploads/2020/05/boxing.jpg" alt="Erxess" style="width:100%; border-radius:8px; margin-bottom:1rem; display:block;">
+                    <h3>👑 Erxess</h3>
+                    <p><strong>Professional Record:</strong> 30-1</p>
+                    <p style="margin-top: 0.5rem;"><strong>World Titles:</strong> 2</p>
+                    <p style="margin-top: 0.5rem;"><strong>Age:</strong> 22</p>
+                    <p style="margin-top: 0.5rem; color: #d4af37;"><strong>KO Rate:</strong> 89%</p>
+                    <p style="margin-top: 0.5rem; color: #ccc;">Known for aggressive power and a high finish rate — a dangerous challenger.</p>
+                    <button class="btn">Erxess's Profile</button>
+                </div>
+            </div>
+        </section>
+
+
+
+        <section id="training">
+            <h2 style="color: #ffd700; margin: 2rem 0 2rem 0; font-size: 2rem;">Follow Tank's Elite Circle</h2>
+            <p style="text-align: center; margin-bottom: 2rem; color: #ccc;">Connect with the champion on social media for exclusive updates and training insights</p>
+            <div style="text-align: center; margin: 2rem 0;">
+                <a href="#" style="color: #d4af37; margin: 0 1rem; text-decoration: none; font-weight: bold; font-size: 1.1rem;">📱 Instagram</a>
+                <a href="#" style="color: #d4af37; margin: 0 1rem; text-decoration: none; font-weight: bold; font-size: 1.1rem;">🐦 Twitter</a>
+                <a href="#" style="color: #d4af37; margin: 0 1rem; text-decoration: none; font-weight: bold; font-size: 1.1rem;">▶️ YouTube</a>
+            </div>
+        </section>
+
+        <section id="combos">
+            <h2 style="color: #ffd700; margin-bottom: 1rem; font-size: 2rem; text-align: center;">Boxing Combos</h2>
+            <p style="color: #ccc; text-align: center; margin-bottom: 1.5rem;">Practice these fundamental and pro-level combinations during shadowboxing and mitt work.</p>
+            <div class="combos">
+                <div class="combo-box">
+                    <h4>1 — Jab, Cross</h4>
+                    <p><span class="mini-punch">👊</span> Classic 1-2: quick jab to the head or body followed by a straight cross. Use to set range and land a power shot.</p>
+                </div>
+                <div class="combo-box">
+                    <h4>2 — Jab, Cross, Left Hook</h4>
+                    <p><span class="mini-punch">👊</span> Add a left hook after the cross to catch opponents who drop their guard after the right hand.</p>
+                </div>
+                <div class="combo-box">
+                    <h4>3 — Double Jab, Cross</h4>
+                    <p><span class="mini-punch">👊</span> Use two jabs to control distance, then explode with the cross. Great for breaking the opponent's rhythm.</p>
+                </div>
+                <div class="combo-box">
+                    <h4>4 — Uppercut, Hook, Cross</h4>
+                    <p><span class="mini-punch">👊</span> Start with an uppercut to lift the head, follow with a hook, finish with a cross to exploit openings.</p>
+                </div>
+                <div class="combo-box">
+                    <h4>5 — Body Jab, Cross to Head</h4>
+                    <p><span class="mini-punch">👊</span> Attack the body first to lower the guard, then switch levels quickly to the head with the cross.</p>
+                </div>
+                <div class="combo-box">
+                    <h4>6 — Slip, Cross, Hook</h4>
+                    <p><span class="mini-punch">👊</span> Defend by slipping an incoming punch, counter with a sharp cross then a power hook.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="ring">
+            <span class="punch-animation">🥊</span>
+        </section>
+
+        <section style="margin: 3rem 0; background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(255, 215, 0, 0.1)); padding: 3rem; border-radius: 10px; border: 2px solid #d4af37; text-align: center;">
+            <h2 style="color: #ffd700; margin-bottom: 1.5rem; font-size: 2.5rem;">🎟️ GET YOUR TICKETS NOW</h2>
+            <p style="color: #ccc; font-size: 1.1rem; margin-bottom: 1rem;">Witness the ultimate matchup: Tank Davis vs Erxess</p>
+            <p style="color: #d4af37; font-size: 1rem; margin-bottom: 2rem;"><strong>Limited seats available | Early bird pricing</strong></p>
+            <button class="btn" style="padding: 1rem 2rem; font-size: 1.1rem;">Buy Tickets Now</button>
+            <p style="color: #999; margin-top: 1.5rem; font-size: 0.9rem;">VIP packages • General admission • Standing room available</p>
+        </section>
+
+        <section class="newsletter">
+            <h3>Get Tank Davis News & Updates</h3>
+            <p>Be the first to know about Tank's upcoming fights, training camps, and exclusive behind-the-scenes content</p>
+            <div class="newsletter-form">
+                <input type="email" placeholder="Enter your email address">
+                <button class="btn">Join Fan Club</button>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Boxing Hub. All rights reserved. | Created by Erxess | <a href="#" style="color: #d4af37;">Privacy Policy</a> | <a href="#" style="color: #d4af37;">Terms of Service</a></p>
+    </footer>
+</body>
+</html>
